@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>J.A.R.V.I.S. de bolso</title>
+<meta name="claude:search" content="Assistente pessoal estilo J.A.R.V.I.S. em português, por texto e voz. Cria tarefas, notas, lembretes, timers e compromissos, num painel holográfico azul com esfera animada.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#060a1c;--fg:#dff6ff;--c:#35d6ff;--p:#0d1b3d;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif}
+main{height:100%;max-width:900px;margin:auto;padding:0 12px;display:flex;flex-direction:column}
+header{text-align:center;padding-top:10px;letter-spacing:.3em;font-weight:700}
+#hora,#st{color:var(--c);font:13px monospace;display:block;text-align:center;letter-spacing:.05em}
+#orb{width:100px;height:100px;flex:none;margin:10px auto;border-radius:50%;border:2px dashed var(--c);background:radial-gradient(circle,var(--c) 0 12%,var(--p) 40%,transparent 68%);box-shadow:0 0 30px var(--c);animation:g 14s linear infinite;cursor:pointer}
+#orb.on{animation-duration:2s;box-shadow:0 0 60px var(--c)}#orb.ouve{border-style:solid;animation-duration:4s}
+@keyframes g{to{transform:rotate(360deg)}}@keyframes e{from{opacity:0;transform:translateY(8px)}}
+nav,form{display:flex;gap:6px;padding:8px 0;flex-wrap:wrap;justify-content:center}form{flex-wrap:nowrap}
+button,select,input{border:1px solid var(--c);background:var(--p);color:var(--c);border-radius:20px;padding:8px 12px;font:inherit;font-size:14px;max-width:100%}
+input{flex:1;min-width:0;color:var(--fg);font-size:16px}button.at{background:var(--c);color:var(--bg)}
+section{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}section[hidden]{display:none}
+.m{padding:10px 12px;border-radius:12px;background:var(--p);border-left:3px solid var(--c);white-space:pre-wrap;overflow-wrap:anywhere;max-width:92%;animation:e .3s}
+.eu{align-self:flex-end;border:0;background:#1b2f66}.err{border-color:#ff6b6b}a{color:var(--c)}
+.it{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--p);padding:8px 12px;border-radius:12px}h2{font-size:14px;color:var(--c)}
+</style><style>
+:root{--bg:#01040d;--c:#3ef2ff;--p:rgba(20,110,170,.16)}
+body{background:radial-gradient(circle at 50% 15%,#0a2a55,transparent 55%),linear-gradient(rgba(62,242,255,.07) 1px,transparent 1px) 0 0/100% 28px,linear-gradient(90deg,rgba(62,242,255,.07) 1px,transparent 1px) 0 0/28px 100%,var(--bg);font-family:ui-monospace,monospace}
+body::after{content:"";position:fixed;left:0;right:0;top:0;height:90px;background:linear-gradient(transparent,rgba(62,242,255,.09),transparent);animation:varre 6s linear infinite;pointer-events:none}
+@keyframes varre{from{transform:translateY(-100px)}to{transform:translateY(100vh)}}
+header{letter-spacing:.5em;color:var(--c);text-shadow:0 0 14px var(--c);font-size:20px}
+#orb{position:relative;width:128px;height:128px;margin:18px auto 14px;border:3px solid transparent;border-top-color:var(--c);border-bottom-color:var(--c);background:radial-gradient(circle,#fff 0 7%,var(--c) 14%,rgba(62,242,255,.15) 36%,transparent 62%);box-shadow:0 0 34px rgba(62,242,255,.55),inset 0 0 26px rgba(62,242,255,.45);animation:g 9s linear infinite}
+#orb::before,#orb::after{content:"";position:absolute;border-radius:50%}
+#orb::before{inset:8px;border:2px dashed var(--c);animation:g 4s linear infinite reverse}
+#orb::after{inset:-13px;background:repeating-conic-gradient(var(--c) 0 1deg,transparent 1deg 9deg);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91%);mask:radial-gradient(closest-side,transparent 90%,#000 91%);opacity:.7}
+#orb.on{animation-duration:1.5s;box-shadow:0 0 70px var(--c),inset 0 0 40px var(--c)}
+#st{text-transform:uppercase;font-size:11px;letter-spacing:.18em}
+button,select,input{border-radius:0;background:var(--p);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);text-transform:uppercase;font-size:12px;letter-spacing:.08em;box-shadow:inset 0 0 12px rgba(62,242,255,.35)}
+input{text-transform:none;font-size:16px}
+#t,#t:focus{border:0;outline:0;box-shadow:none}
+nav,#st{display:none}
+#log .m:not(.err):not(:has(a)):not(:has(img)){display:none}
+#log .fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:100%}.fotos img{width:100%;height:150px;object-fit:cover}
+button.at{box-shadow:0 0 16px var(--c)}
+button:active{background:var(--c);color:#01040d}
+.m,.it{border-radius:0;background:var(--p);border:1px solid rgba(62,242,255,.35);border-left:3px solid var(--c);box-shadow:0 0 14px rgba(62,242,255,.15)}
+.eu{border:1px solid #4d7cff;border-right:3px solid #4d7cff;background:rgba(50,80,220,.25)}
+.err{border-color:#ff6b6b}
+@media(prefers-reduced-motion:reduce){*,body::after,#orb::before{animation:none!important}}
+</style>
+<style>#eng{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;z-index:30;padding:6px 11px;font-size:20px}
+#aj:not([hidden]){position:fixed;inset:0;z-index:20;background:#020815f5;padding:calc(env(safe-area-inset-top,0px) + 60px) 18px 30px;overflow:auto;display:block}#aj>*{display:block;width:100%;margin:6px 0;flex:none}</style><style>#boot{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#01040d;color:var(--c);font-size:30px;letter-spacing:.4em;text-shadow:0 0 20px var(--c);pointer-events:none;animation:boot 2.8s forwards}#boot small{font-size:11px;margin-top:18px}@keyframes boot{0%{opacity:1;transform:scale(1.25)}30%,75%{opacity:1;transform:none}to{opacity:0;visibility:hidden}}
+#hud{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;font-size:10px;text-align:center;color:var(--c);margin-bottom:8px}#hud span{grid-column:span 3;border:1px solid rgba(62,242,255,.35);padding:6px 2px}#hult{grid-column:1/-1;order:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#hud button{grid-column:span 4;order:2;padding:8px 2px;font-size:10px}</style>
+<style>
+#finance{gap:10px;padding:8px 2px 20px}
+.fin-head{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--c);font-size:13px;letter-spacing:.12em}
+.fin-tag{font-size:10px;border:1px solid var(--c);padding:4px 7px;color:var(--c)}
+.fin-card{border:1px solid rgba(62,242,255,.38);background:linear-gradient(135deg,rgba(8,40,72,.82),rgba(4,13,30,.88));padding:12px;box-shadow:0 0 16px rgba(62,242,255,.12);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.fin-label{font-size:10px;letter-spacing:.13em;color:#91c9df}
+.fin-value{font-size:25px;color:#e9fbff;text-shadow:0 0 12px rgba(62,242,255,.45);margin-top:5px}
+.fin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fin-small{font-size:18px;margin-top:5px}
+.fin-green{color:#70ffc1}.fin-red{color:#ff8c9b}
+.fin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 7px;border-bottom:1px solid rgba(62,242,255,.16);font-size:12px}
+.fin-muted{color:#91b6c8;font-size:10px}
+.fin-bar{height:7px;background:rgba(62,242,255,.12);margin-top:5px}
+.fin-bar span{display:block;height:100%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.fin-form{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.fin-form input,.fin-form select{width:100%;min-width:0}
+.fin-form button{grid-column:1/-1}
+.fin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.fin-actions button{flex:1}
+.fin-section-title{font-size:12px;color:var(--c);letter-spacing:.12em;margin:3px 0}
+.fin-tx{display:flex;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid rgba(62,242,255,.15);font-size:11px}
+.fin-tx small{display:block;color:#91b6c8;font-size:9px;margin-top:3px}
+.fin-empty{color:#91b6c8;font-size:11px;padding:10px 0}
+</style>
+</head><body><main>
+<header>J.A.R.V.I.S<span id="hora"></span></header>
+<button id="eng" aria-label="Configurações">⚙</button><div id="boot">J.A.R.V.I.S<small>INICIALIZANDO SISTEMAS</small></div><div id="orb" role="button" aria-label="Interromper fala"></div><span id="st">Pronto</span>
+<nav><button data-v="log" class="at">Conversa</button><button data-v="tar">Tarefas</button><button data-v="not">Notas</button><button data-v="finance">Finance</button><button data-v="aj">Ajustes</button></nav>
+<div id="hud"><span id="hmic"></span><span id="hnet"></span><span id="hmem"></span><span id="hult"></span><button data-c="briefing">Briefing</button><button data-c="minha agenda">Agenda</button><button data-c="minhas tarefas">Tarefas</button><button id="financeOpen">Finance</button></div><section id="log" aria-live="polite"></section><section id="tar" hidden></section><section id="not" hidden></section><section id="finance" hidden aria-label="JARVIS Finance"></section>
+<section id="aj" hidden><h2>Voz</h2><select id="vozes"></select><button id="testar">Testar voz</button>
+<label>Velocidade<input id="vel" type="range" min=".6" max="1.5" step=".1"></label><label>Tom (grave ↔ agudo)<input id="tom" type="range" min=".6" max="1.3" step=".1"></label>
+<label>Como te chamar<input id="apelido"></label><label>Sua cidade<input id="cid"></label>
+<label>Trocar de cor<select id="cor"><option>azul<option>verde<option>rosa<option>roxo<option>vermelho<option>dourado</select></label>
+<label>Acordar no APK por<select id="acordarPor"><option>nome<option>palmas</select></label><button id="vozAndroid" hidden>Motor de voz do Android</button>
+<button id="chave" hidden>Chave do Gemini (opcional)</button></section>
+<nav><button id="mic">🎤 Ligar mic</button><button id="som">🔊 Voz</button><button id="parar">⏹ Parar fala</button><button id="limpar">🗑 Limpar</button></nav>
+</main><script>
+if(window.Nativo){let n=0,atual,fala;
+window.SpeechRecognition=function(){this.start=()=>{atual=this;this.id=++n;Nativo.ouvir(n)};this.abort=this.stop=()=>Nativo.parar()};
+window._ouviu=(id,t,e)=>{const r=atual;if(!r||r.id!==id)return;atual=null;if(t)r.onresult?.({results:[[{transcript:t}]]});if(e)r.onerror?.({error:e});r.onend?.()};
+window.SpeechSynthesisUtterance=function(t){this.text=t};
+Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>JSON.parse(Nativo.vozes()),speak:u=>{fala=u;Nativo.falar(u.text)},cancel:()=>Nativo.calar()}});
+window._falou=()=>fala?.onend?.()}
+</script>
+<script>
+const $=i=>document.getElementById(i),orb=$('orb'),st=$('st'),R=window.SpeechRecognition||window.webkitSpeechRecognition;
+const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem(k))??p}catch(e){try{return localStorage.getItem(k)??p}catch(_){return p}}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let tarefas=ler('tarefas',null)||[].concat(ler('lista',[])),notas=ler('notas',[]),lembretes=ler('lembretes',[]),comps=ler('comps',[]),hist=ler('hist',[]),cidade=ler('cidade',''),voz=ler('voz',true);
+let sample,rec,vigia,ctx,stream,timer,trava,modo='off',ocupado=false,falando=false,ult=0,antes=0,fimFala;
+function salvar(){for(const [k,v] of Object.entries({tarefas,notas,lembretes,comps,cidade,voz,hist:hist.slice(-5000).map(h=>(h.d=h.d||Date.now(),h))}))gravar(k,v);paineis()}
+function add(t,cls=''){const d=document.createElement('div');d.className='m '+cls;d.textContent=t;$('log').append(d);$('log').scrollTop=1e9;return d}
+function link(u,t){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=t;add('').append(a)}
+function status(){orb.classList.toggle('ouve',!!rec);orb.classList.toggle('on',ocupado||falando);st.textContent=ocupado?'Processando…':falando?'Falando… toque na esfera para interromper':rec?'🔴 Microfone ativo':modo==='espera'?'Em espera · '+(!window.Nativo?'diga “Jarvis” ou bata duas palmas':ler('acordarPor','nome')==='palmas'?'bata duas palmas':'diga “Jarvis”'):modo==='on'?'Aguardando':'Toque na esfera para ligar'}
+// voz
+function vozes(){const l=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^pt/i.test(v.lang));const nota=v=>(/br/i.test(v.lang)?4:0)+(/antonio|daniel|donato|julio|ricardo|felipe|male(?!.*fe)|ptd/i.test(v.name)&&!/female/i.test(v.name)?2:0)+(/natural|neural/i.test(v.name)?1:0);l.sort((a,b)=>nota(b)-nota(a));const e=ler('vozNome','');$('vozes').replaceChildren(...l.map(v=>new Option(v.name,v.name,false,v.name===e)));if(!l.length)$('vozes').add(new Option('Voz padrão do aparelho',''))}
+if(window.speechSynthesis){vozes();speechSynthesis.onvoiceschanged=vozes}
+function calar(){window.speechSynthesis?.cancel();fimFala?.()}
+function falar(t){calar();if(!voz||!window.speechSynthesis)return retomar();const u=new SpeechSynthesisUtterance(t.replace(/https?:\S+/g,''));u.lang='pt-BR';const v=speechSynthesis.getVoices().find(v=>v.name===$('vozes').value);if(v)u.voice=v;u.pitch=ler('tom',.9);u.rate=ler('vel',.97);u.volume=1;
+let g;const fim=()=>{if(fimFala!==fim)return;fimFala=null;clearTimeout(g);falando=false;status();setTimeout(retomar,250)};fimFala=fim;g=setTimeout(fim,5000+t.length*110);u.onend=u.onerror=fim;falando=true;rec?.abort();status();speechSynthesis.speak(u)}
+function diz(t,cls){ultima=t;add(t,cls);hist.push({role:'assistant',content:t});salvar();falar(t)}
+// microfone, palmas e frases
+function retomar(){status();if(falando||ocupado||document.hidden)return;if(modo==='on')ouvir();else if(modo==='espera')espera()}
+function ouvir(){if(rec||modo!=='on')return;let txt='',erro='';rec=new R();rec.lang='pt-BR';rec.onresult=e=>txt=Array.from(e.results).map(r=>r[0].transcript).join('').trim();rec.onerror=e=>erro=e.error;
+rec.onend=()=>{rec=null;if(txt)return enviar(txt);if(/not-allowed/.test(erro)){modo='off';botoes();add('Não consegui usar o microfone ('+erro+'). Permita o acesso ou use o microfone do teclado.','err');status()}else setTimeout(retomar,erro&&erro!=='no-speech'?1500:300)};
+try{rec.start()}catch(e){rec=null}status()}
+function pararPalmas(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());ctx?.close();ctx=stream=null;vigia?.abort()}
+async function espera(){status();const soPalmas=window.Nativo&&ler('acordarPor','nome')==='palmas';
+if(R&&!vigia&&!soPalmas){let erro='';vigia=new R();vigia.lang='pt-BR';vigia.interimResults=true;vigia.onresult=e=>{if(/j[aá]rv|jarbas|acorda|papai chegou/i.test(Array.from(e.results).map(r=>r[0].transcript).join(' ')))ligar()};vigia.onerror=e=>erro=e.error;vigia.onend=()=>{vigia=null;if(modo==='espera'&&!/not-allowed/.test(erro))setTimeout(retomar,500)};try{vigia.start()}catch(e){vigia=null}}
+if(window.Nativo&&!soPalmas)return;if(ctx||stream===0)return;stream=0;try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});if(modo!=='espera'){s.getTracks().forEach(t=>t.stop());stream=null;return}
+stream=s;ctx=new AudioContext();const an=ctx.createAnalyser();ctx.createMediaStreamSource(s).connect(an);const b=new Float32Array(an.fftSize);
+timer=setInterval(()=>{if(ctx.state!=='running')return ctx.resume();an.getFloatTimeDomainData(b);let p=0;for(const x of b)p=Math.max(p,Math.abs(x));const n=performance.now(),sobe=p>.45&&antes<.25;antes=p;if(!sobe||falando)return;const d=n-ult;if(d>150&&d<900){ult=0;ligar()}else if(d>=900)ult=n},30)}catch(e){stream=null}}
+const botoes=()=>{$('mic').textContent=modo==='on'?'🎤 Desligar mic':'🎤 Ligar mic';$('mic').className=modo==='on'?'at':'';$('som').textContent=voz?'🔊 Voz':'🔇 Sem voz'};
+function ligar(){if(!R)return diz('Este navegador não reconhece fala. Digite ou use o microfone do teclado.','err');pararPalmas();modo='on';botoes();navigator.vibrate?.(80);navigator.wakeLock?.request('screen').then(t=>trava=t).catch(()=>{});diz('Oi, '+ler('apelido','chefe')+'! Pode falar.')}
+function desligar(m){modo=m;rec?.abort();pararPalmas();trava?.release().catch(()=>{});botoes();status()}
+// comandos locais
+const SITES={youtube:'https://www.youtube.com',google:'https://www.google.com',whatsapp:'https://wa.me/',instagram:'https://www.instagram.com',spotify:'https://open.spotify.com',tiktok:'https://www.tiktok.com',gmail:'https://mail.google.com',maps:'https://www.google.com/maps'};
+const quando=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const lista=(n,a,f=x=>x)=>a.length?n+':\n'+a.map((x,i)=>i+1+'. '+f(x)).join('\n'):'Não há '+n.toLowerCase()+'.';
+function hora(s){const m=s.match(/(?:às|as)\s+(\d{1,2})(?:[:h](\d\d)?)?/i);if(!m||+m[1]>23||+(m[2]||0)>59)return;const d=new Date(),dm=s.match(/(\d{1,2})\/(\d{1,2})/);if(dm)d.setMonth(dm[2]-1,+dm[1]);if(/amanh[ãa]/i.test(s))d.setDate(d.getDate()+1);d.setHours(+m[1]+(/da (tarde|noite)/i.test(s)&&+m[1]<12?12:0),+(m[2]||0),0,0);if(!dm&&d<new Date())d.setDate(d.getDate()+1);return d}
+const limpa=s=>s.replace(/\bhoje\b|\bamanh[ãa](?![a-zà-ú])|(dia\s+)?\d{1,2}\/\d{1,2}|(às|as)\s+\d{1,2}([:h](\d\d)?)?|(em|daqui a)\s+\d+\s*(segundos?|minutos?|horas?)/gi,'').replace(/^\s*(de|que|para)\s+/i,'').replace(/\s+/g,' ').trim();
+const agendar=(d,o)=>{lembretes.push({quando:d.toISOString(),oque:o});salvar()};
+
+// JARVIS FINANCE — demonstração local, sem conexão bancária
+const FIN_KEY='jarvis_finance_transactions_v1';
+const finMoney=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const finDate=d=>new Date(d).toLocaleDateString('pt-BR');
+const finMonth=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+function finSeed(){
+ let a=ler(FIN_KEY,null);
+ if(!Array.isArray(a)){
+  const now=new Date(),day=n=>{const d=new Date(now);d.setDate(Math.max(1,now.getDate()-n));return d.toISOString()};
+  a=[
+   {id:'demo-in-1',description:'Entrada demonstrativa',amount:3200,type:'income',category:'Entrada',date:day(8),source:'DEMO'},
+   {id:'demo-out-1',description:'Mercado demonstrativo',amount:320, type:'expense',category:'Alimentação',date:day(5),source:'DEMO'},
+   {id:'demo-out-2',description:'Transporte demonstrativo',amount:180,type:'expense',category:'Transporte',date:day(4),source:'DEMO'},
+   {id:'demo-out-3',description:'Lazer demonstrativo',amount:149.2,type:'expense',category:'Lazer',date:day(2),source:'DEMO'},
+   {id:'demo-out-4',description:'Outros demonstrativos',amount:100,type:'expense',category:'Outros',date:day(1),source:'DEMO'}
+  ];
+  gravar(FIN_KEY,a);
+ }
+ return a;
+}
+let finTransactions=finSeed();
+function finTotals(list=finTransactions){
+ const month=finMonth(),current=list.filter(t=>(t.date||'').slice(0,7)===month);
+ const income=current.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount),0);
+ const expense=current.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount),0);
+ return {income,expense,balance:income-expense,current};
+}
+function finSafe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function finRender(){
+ const root=$('finance');if(!root)return;
+ const t=finTotals(),groups={};
+ t.current.filter(x=>x.type==='expense').forEach(x=>groups[x.category]=(groups[x.category]||0)+Number(x.amount));
+ const cats=Object.entries(groups).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...cats.map(x=>x[1]));
+ const recent=[...finTransactions].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,8);
+ root.innerHTML=`
+ <div class="fin-head"><span>J.A.R.V.I.S. / FINANCE</span><span class="fin-tag">MODO DEMONSTRAÇÃO</span></div>
+ <div class="fin-card"><div class="fin-label">SALDO SIMULADO DO PERÍODO</div><div class="fin-value" id="finBalance">${finMoney(t.balance)}</div><div class="fin-muted">Dados fictícios armazenados neste aparelho · não conectado ao Nubank</div></div>
+ <div class="fin-grid">
+  <div class="fin-card"><div class="fin-label">ENTRADAS</div><div class="fin-small fin-green">${finMoney(t.income)}</div></div>
+  <div class="fin-card"><div class="fin-label">SAÍDAS</div><div class="fin-small fin-red">${finMoney(t.expense)}</div></div>
+ </div>
+ <div class="fin-card"><div class="fin-section-title">ANÁLISE DE DESPESAS</div>
+  ${cats.length?cats.map(([name,value])=>`<div style="margin-top:9px"><div class="fin-row" style="border:0;padding:2px 0"><span>${finSafe(name)}</span><span>${finMoney(value)}</span></div><div class="fin-bar"><span style="width:${Math.max(2,value/max*100)}%"></span></div></div>`).join(''):'<div class="fin-empty">Nenhuma despesa neste mês.</div>'}
+ </div>
+ <div class="fin-card"><div class="fin-section-title">REGISTRAR MOVIMENTAÇÃO FICTÍCIA</div>
+  <div class="fin-form">
+   <input id="finDesc" placeholder="Descrição" maxlength="60">
+   <input id="finAmount" placeholder="Valor (ex.: 25,90)" inputmode="decimal">
+   <select id="finType"><option value="expense">Saída / gasto</option><option value="income">Entrada</option></select>
+   <select id="finCategory"><option>Alimentação</option><option>Transporte</option><option>Moradia</option><option>Lazer</option><option>Compras</option><option>Saúde</option><option>Educação</option><option>Entrada</option><option>Outros</option></select>
+   <button id="finAdd">＋ REGISTRAR NO DEMO</button>
+  </div>
+ </div>
+ <div class="fin-card"><div class="fin-section-title">EXTRATO RECENTE</div>
+  ${recent.length?recent.map(x=>`<div class="fin-tx"><div>${finSafe(x.description)}<small>${finDate(x.date)} · ${finSafe(x.category)} · DEMO</small></div><strong class="${x.type==='income'?'fin-green':'fin-red'}">${x.type==='income'?'+':'−'} ${finMoney(x.amount)}</strong></div>`).join(''):'<div class="fin-empty">Sem movimentações.</div>'}
+ </div>
+ <div class="fin-actions"><button id="finReport">RELATÓRIO MENSAL</button><button id="finReset">REINICIAR DEMO</button></div>
+ <div id="finReportBox" class="fin-card" hidden></div>`;
+ $('finAdd').onclick=()=>{
+  const description=$('finDesc').value.trim(),raw=$('finAmount').value.trim().replace(/\./g,'').replace(',','.'),amount=Number(raw),type=$('finType').value,category=$('finCategory').value;
+  if(!description||!Number.isFinite(amount)||amount<=0){add('Informe uma descrição e um valor válido para a movimentação demonstrativa.','err');return}
+  finTransactions.push({id:'demo-'+Date.now(),description,amount,type,category:type==='income'?'Entrada':category,date:new Date().toISOString(),source:'DEMO'});
+  gravar(FIN_KEY,finTransactions);finRender();add('Movimentação demonstrativa registrada: '+description+'.');
+ };
+ $('finReport').onclick=()=>{
+  const box=$('finReportBox'),v=finTotals();
+  box.hidden=false;box.innerHTML=`<div class="fin-section-title">RELATÓRIO DO MÊS</div><div class="fin-row"><span>Total de entradas</span><strong class="fin-green">${finMoney(v.income)}</strong></div><div class="fin-row"><span>Total de saídas</span><strong class="fin-red">${finMoney(v.expense)}</strong></div><div class="fin-row"><span>Resultado do período</span><strong>${finMoney(v.balance)}</strong></div><div class="fin-muted">Relatório calculado somente com movimentações fictícias deste mês.</div>`;
+ };
+ $('finReset').onclick=()=>{if(confirm('Apagar os lançamentos demonstrativos e restaurar os exemplos?')){localStorage.removeItem(FIN_KEY);finTransactions=finSeed();finRender()}};
+}
+function finOpen(){showView('finance');finRender()}
+function finVoice(s){
+ if(/^(?:abrir|mostrar|ir para|ir ao|acessar)\s+(?:o\s+)?(?:jarvis\s+)?finance(?:iro)?$/i.test(s)){finOpen();return 'Abrindo o JARVIS Finance em modo demonstração.'}
+ if(/^(?:mostrar|abrir|ver)\s+(?:o\s+)?extrato$/i.test(s)){finOpen();return 'Este é o extrato demonstrativo. Os lançamentos estão identificados como DEMO.'}
+ if(/^(?:relat[óo]rio mensal|fazer (?:meu )?relat[óo]rio mensal)$/i.test(s)){finOpen();setTimeout(()=>$('finReport')?.click(),50);const v=finTotals();return 'Relatório demonstrativo. Entradas: '+finMoney(v.income)+'. Saídas: '+finMoney(v.expense)+'. Resultado: '+finMoney(v.balance)+'.'}
+ if(/^(?:quanto tenho(?: na conta)?|qual (?:é )?meu saldo|consultar saldo|quanto tem na conta|saldo simulado)$/i.test(s)){const v=finTotals();return 'No modo demonstração, o saldo calculado é '+finMoney(v.balance)+'. Não estou conectado ao Nubank.'}
+ if(/^(?:quanto gastei|quanto eu gastei|total de gastos)(?: neste mês| este mês| esse mês)?$/i.test(s)){const v=finTotals();return 'Neste mês, os gastos demonstrativos somam '+finMoney(v.expense)+'.'}
+ let m=s.match(/^(?:gastei|registrar gasto de|registre gasto de|adicionar despesa de)\s*R?\$?\s*(\d+(?:[.,]\d{1,2})?)(?:\s+reais?)?(?:\s+(?:com|em)\s+(.+))?$/i);
+ if(m){const amount=Number(m[1].replace(',','.'));if(amount>0){finTransactions.push({id:'demo-'+Date.now(),description:m[2]||'Gasto informado por voz',amount,type:'expense',category:'Outros',date:new Date().toISOString(),source:'DEMO'});gravar(FIN_KEY,finTransactions);if(!$('finance').hidden)finRender();return 'Registrei um gasto demonstrativo de '+finMoney(amount)+'. O saldo simulado foi atualizado.'}}
+ m=s.match(/^(?:recebi|entrada de|registrar entrada de)\s*R?\$?\s*(\d+(?:[.,]\d{1,2})?)(?:\s+reais?)?(?:\s+(?:de|por)\s+(.+))?$/i);
+ if(m){const amount=Number(m[1].replace(',','.'));if(amount>0){finTransactions.push({id:'demo-'+Date.now(),description:m[2]||'Entrada informada por voz',amount,type:'income',category:'Entrada',date:new Date().toISOString(),source:'DEMO'});gravar(FIN_KEY,finTransactions);if(!$('finance').hidden)finRender();return 'Registrei uma entrada demonstrativa de '+finMoney(amount)+'. O saldo simulado foi atualizado.'}}
+ return null;
+}
+
+function local(q){let m;const s=q.trim().replace(/^(jarvis|j\.a\.r\.v\.i\.s\.?)[,\s]+/i,'').replace(/[.!?]+$/,'');
+const financeiro=finVoice(s);if(financeiro)return financeiro;
+if(window.Nativo){const r=nativo(s);if(r)return r}
+if(/^ajuda$/i.test(s))return'põe arroz na lista · gastei 20 · quanto gastei · lembre que… · me chame de… · clima em Fortaleza · repete · fala mais devagar · tema verde · cronômetro · modo foco · notícias\nNo celular: ligar lanterna · aumentar volume · pausar música · próxima música · bateria · alarme às 7:00 · ligar para 190 · sms dizendo oi · abrir câmera · abrir wifi · abrir (nome de um app) · tocar (música)\ntarefa comprar leite · minhas tarefas · concluir tarefa 1\nanota a senha do portão mudou · minhas notas\nme lembre de beber água em 10 minutos\ntimer 5 minutos\ncompromisso dentista dia 05/01 às 14:00 · meus compromissos\nresumo · que horas são · abrir finance · quanto tenho · quanto gastei · mostrar extrato · relatório mensal · gastei 20 · abrir youtube · rota para o aeroporto · pesquisar receita de bolo\nmanda mensagem dizendo estou chegando · tchau';
+if(/^tchau/i.test(s)){const on=modo==='on';if(on){desligar('off');setTimeout(()=>{modo='espera';retomar()},4000)}return'Até mais!'}
+if(/que horas|^horas$|que dia|data de hoje/i.test(s))return'Agora são '+new Date().toLocaleString('pt-BR',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.';
+if(m=s.match(/^(?:conclu\w*|finaliz\w*|risc\w*)\s+(?:a\s+)?tarefa\s+(.+)/i)){const i=+m[1]?m[1]-1:tarefas.findIndex(t=>t.toLowerCase().includes(m[1].toLowerCase()));if(!tarefas[i])return'Não encontrei essa tarefa.';const [t]=tarefas.splice(i,1);salvar();return'Concluída: '+t+'.'}
+if(/(minhas|listar?|quais).*tarefas/i.test(s))return lista('Tarefas',tarefas);
+if(m=s.match(/^(?:(?:cri\w*|adicion\w*|nova)\s+)?(?:uma\s+)?tarefa:?\s+(.+)/i)){tarefas.push(m[1]);salvar();return'Tarefa criada: '+m[1]+'.'}
+if(/(minhas|listar?|consultar|quais).*notas/i.test(s))return lista('Notas',notas);
+if(m=s.match(/^(?:anot[ae]r?|(?:(?:cri\w*|nova)\s+)?(?:uma\s+)?nota):?\s+(.+)/i)){notas.push(m[1]);salvar();return'Nota salva.'}
+if(m=s.match(/^(?:timer|cron[ôo]metro|temporizador|marc\w+)\D*?(\d+)\s*(segundo|minuto|hora)/i)){agendar(new Date(Date.now()+m[1]*{segundo:1e3,minuto:6e4,hora:36e5}[m[2].toLowerCase()]),'seu timer de '+m[1]+' '+m[2]+'(s) acabou');return'Timer marcado.'}
+if(m=s.match(/^(?:me\s+)?(?:lembr[ea]r?(?:-me)?|(?:cri\w*\s+)?(?:um\s+)?lembrete)\s+(.+)/i)){const n=m[1].match(/(?:em|daqui a)\s+(\d+)\s*(segundo|minuto|hora)/i),d=n?new Date(Date.now()+n[1]*{segundo:1e3,minuto:6e4,hora:36e5}[n[2].toLowerCase()]):hora(m[1]);if(!d)return'Para quando? Diga “em 10 minutos” ou “às 15:00”.';agendar(d,limpa(m[1]));return'Vou lembrar às '+quando(d)+', com esta página aberta.'}
+if(/(meus|listar?|quais).*(compromissos|agenda)/i.test(s))return lista('Compromissos',comps,c=>quando(c.quando)+' '+c.oque);
+if(m=s.match(/^(?:(?:cri\w*|marc\w*|novo)\s+)?(?:um\s+)?compromisso:?\s+(.+)/i)){const d=hora(m[1]);if(!d)return'Diga também o horário, por exemplo “amanhã às 14:00”.';comps.push({quando:d.toISOString(),oque:limpa(m[1])});comps.sort((a,b)=>a.quando.localeCompare(b.quando));agendar(d,limpa(m[1]));return'Compromisso salvo para '+quando(d)+'.'}
+if(/^bom dia/i.test(s)){const hoje=new Date().toDateString(),h=d=>new Date(d).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const at=[...new Set([...comps,...lembretes].filter(x=>!(window.Nativo&&x.cal)).filter(x=>new Date(x.quando).toDateString()===hoje).sort((a,b)=>new Date(a.quando)-new Date(b.quando)).map(x=>'às '+h(x.quando)+', '+x.oque))];
+return'Bom dia, '+ler('apelido','chefe')+'! '+(window.Nativo?Nativo.comando('agenda','0')+'. ':'')+(at.length?'Hoje você tem: '+at.join('; ')+'.':'Nenhuma atividade com horário salva aqui para hoje.')+(tarefas.length?' Tarefas pendentes: '+tarefas.join('; ')+'.':' Nenhuma tarefa pendente.')}
+if(/^resumo/i.test(s))return'Resumo.\n'+lista('Tarefas',tarefas)+'\n'+lista('Compromissos',comps.filter(c=>new Date(c.quando)>new Date()),c=>quando(c.quando)+' '+c.oque)+'\n'+lista('Lembretes',lembretes,c=>quando(c.quando)+' '+c.oque);
+if(m=s.match(/^(?:rota (?:para|até)|me leva (?:para|até|pra|na|no))\s+(.+)/i)){link('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(m[1]),'🗺️ Abrir rota: '+m[1]);return'Toque no link da rota.'}
+if(m=s.match(/^(?:pesquis\w+|busc\w+|procur\w+)\s+(.+)/i)){abrir('https://www.google.com/search?q='+encodeURIComponent(m[1]),'🔎 Pesquisar: '+m[1]);return'Pesquisa pronta.'}
+if(m=s.match(/^mand\w+\s+(?:uma\s+)?mensagem\s+(?:dizendo\s+)?(.+)/i)){link('https://wa.me/?text='+encodeURIComponent(m[1]),'💬 Enviar no WhatsApp');return'Toque no link e escolha o contato.'}
+if(m=s.match(/^(?:abr\w+)\s+(?:o\s+)?(?:google\s+)?(youtube|google|whatsapp|zap|instagram|spotify|tiktok|gmail|maps|mapa)/i)){const k={zap:'whatsapp',mapa:'maps'}[m[1].toLowerCase()]||m[1].toLowerCase();abrir(SITES[k],'▶ Abrir '+k);return'Se não abrir sozinho, toque no link.'}}
+function abrir(u,t){if(!window.claude)window.open(u,'_blank','noopener');link(u,t)}
+async function google(q){try{const mcp=await window.claude.use('mcp');if(!mcp)return;const d=new Date();if(/amanh[ãa]/i.test(q))d.setDate(d.getDate()+1);const dia=d.toLocaleDateString('sv');
+const res=await mcp.callTool('Google Calendar','list_events',{startTime:dia+'T00:00:00',endTime:dia+'T23:59:59',timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,orderBy:'startTime',pageSize:10});let j=res.payload;if(typeof j==='string')j=JSON.parse(j);const ev=j.events||j.items||[];
+return ev.length?'Google Agenda:\n'+ev.map(e=>(e.start?.dateTime?quando(e.start.dateTime)+' ':'')+(e.summary||'sem título')).join('\n'):'Sem eventos no Google Agenda nesse dia.'}catch(e){return'Não consegui ler o Google Agenda.'}}
+function nativo(s){let m;const c=(n,a='')=>Nativo.comando(n,a);
+if(/\bagenda\b/i.test(s))return c('agenda',/amanh/i.test(s)?'1':'0');
+if(m=s.match(/^(?:timer|temporizador|marc\w+)\D*?(\d+)\s*(segundo|minuto|hora)/i))return c('timer',String(m[1]*{segundo:1,minuto:60,hora:3600}[m[2].toLowerCase()]));
+if(m=s.match(/^lig(?:a|ar|ue)\s+(?:para|pra|pro)\s+(?:(?:a|o|minha|meu)\s+)?(\D+)$/i)){const n=c('contato',m[1]);return n?c('ligar',n):'Não achei '+m[1]+' nos contatos.'}
+if(m=s.match(/^(lig\w*|acend\w*|deslig\w*|apag\w*)\s+(?:a\s+)?lanterna/i))return c('lanterna',/^(des|apag)/i.test(m[1])?'0':'1');
+if(m=s.match(/^(aument\w*|sob\w*|abaix\w*|diminu\w*)\s+(?:o\s+)?(?:volume|som)/i))return c('volume',/^(aum|sob)/i.test(m[1])?'1':'0');
+if(/^(paus\w+|continu\w+|par(a|ar|e))\s+(a\s+)?música/i.test(s))return c('midia','play');
+if(/^pr[óo]xima( música)?$|^pula/i.test(s))return c('midia','prox');
+if(/^(música\s+)?anterior|^voltar? música/i.test(s))return c('midia','ant');
+if(/bateria/i.test(s)&&s.length<40)return c('bateria');
+if(m=s.match(/alarme.*?(\d{1,2})(?:[:h](\d\d)?)?/i))return c('alarme',m[1]+':'+(m[2]||0));
+if(m=s.match(/^(?:lig\w+|disc\w+)\s+(?:para\s+|pra\s+)?([\d\s()+*#-]{3,})$/i))return c('ligar',m[1]);
+if(m=s.match(/^(?:mand\w+\s+)?sms\s+(?:dizendo\s+)?(.+)/i))return c('sms',m[1]);
+if(m=s.match(/^toc(?:a|ar|que)\s+(.+)/i)){window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]));return'Procurando no YouTube.'}
+if(m=s.match(/^abr\w+\s+(?:[oa]s?\s+)?(.+)/i)){const a=m[1].toLowerCase();if(/^c[âa]mera$/.test(a))return c('camera');if(/^(wi-?fi|bluetooth|ajustes|configura)/.test(a))return c('ajustes',a);return c('app',a)}}
+const CORES={azul:'#3ef2ff',verde:'#6ee7a0',rosa:'#ff8fc7',roxo:'#b79cff',vermelho:'#ff6b6b',dourado:'#ffd166'};
+const tema=n=>CORES[n]&&document.documentElement.style.setProperty('--c',CORES[n]);tema(ler('tema',''));
+let crono=0,ultima='';
+const json=async u=>(await fetch(u)).json();
+async function wiki(q){const m=[0,q.replace(/^(?:quem (?:é|foi)|o que é|onde fica)\s+/i,'').replace(/\?$/,'')];try{const d=await json('https://pt.wikipedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exsentences=2&gsrsearch='+encodeURIComponent(m[1]));return'Segundo a Wikipédia: '+Object.values(d.query.pages)[0].extract}catch(e){}}
+async function clima(c){try{const g=(await json('https://geocoding-api.open-meteo.com/v1/search?count=1&language=pt&name='+encodeURIComponent(c))).results[0];const w=await json('https://api.open-meteo.com/v1/forecast?current_weather=true&latitude='+g.latitude+'&longitude='+g.longitude);diz('Em '+g.name+' faz '+Math.round(w.current_weather.temperature)+' graus agora.')}catch(e){diz('Não consegui ver o clima.','err')}}
+function conta(e){const t=e.toLowerCase().replace(/,/g,'.').replace(/vezes|multiplicado por|x/g,'*').replace(/dividido por/g,'/').replace(/mais/g,'+').replace(/menos/g,'-').replace(/\s|\?/g,'');
+if(!/^\d+(\.\d+)?([-+*/]\d+(\.\d+)?)+$/.test(t))return;const k=t.match(/\d+(\.\d+)?|[-+*/]/g),v=[+k[0]];for(let i=1;i<k.length;i+=2){const n=+k[i+1],o=k[i];if(o==='*')v.push(v.pop()*n);else if(o==='/')v.push(v.pop()/n);else v.push(o==='-'?-n:n)}const r=v.reduce((a,b)=>a+b);return isFinite(r)?'O resultado é '+String(+r.toFixed(6)).replace('.',',')+'.':'Não dá para dividir por zero.'}
+let pendente='';
+function marcar(s){s=s.replace(/^jarvis[, ]+/i,'');if(pendente){s=pendente+' '+s;pendente=''}
+if(!/compromisso|reuni[ãa]o|consulta|me lembr|\bagende\b|marqu?e? (?:um|uma)/i.test(s)||/alarme|timer|\bem \d+|daqui a|^(o que|qual|quais|meus)/i.test(s))return;
+const d=hora(s);if(!d){pendente=s;return'Para que dia e horário? Diga, por exemplo, amanhã às 14 e 50.'}
+const oque=limpa(s.replace(/[,.]?\s*(?:por favor\s*)?me lembr\w+(?: disso)?\s*$/i,'').replace(/^(?:eu )?(?:tenho|marc\w+|marque|agend\w+|me lembr\w+)(?: de| que)?\s*(?:um |uma )?/i,'')).replace(/\s*da (tarde|noite|manhã)/i,'').replace(/[,.]+$/,'').replace(/^(de|da|do) /i,'')||'compromisso';
+const cal=!!(window.Nativo&&Nativo.comando('marcar',d.getTime()+'|'+oque));comps.push({quando:d.toISOString(),oque,cal});lembretes.push({quando:d.toISOString(),oque,cal});salvar();
+return'Marcado: '+oque+', '+quando(d)+'.'+(cal?' Salvei no calendário com aviso 10 minutos antes.':' Vou avisar com o Jarvis aberto.')}
+function extras(s){let m;const mc=marcar(s);if(mc)return mc;
+if(m=s.match(/^(?:quanto é|quanto dá|calcule|calcula)\s+(.+)/i)){const r=conta(m[1]);if(r)return r}
+if(m=s.match(/^o que (?:eu )?(?:disse|falei|a gente conversou|conversamos) (?:sobre )?(.+)/i)){const a=hist.slice(0,-1).filter(h=>h.role==='user'&&h.content.toLowerCase().includes(m[1].toLowerCase())).slice(-5);return a.length?a.map(h=>'Em '+new Date(h.d||Date.now()).toLocaleDateString('pt-BR')+': '+h.content).join('. '):'Não achei isso nas nossas conversas.'}
+
+const fatos=ler('fatos',[]),guardar=f=>{gravar('fatos',[...fatos.filter(x=>x!==f),f].slice(-100));return'Guardei na memória.'};
+if(/o que (?:você|vc) (?:lembra|sabe)/i.test(s))return fatos.length?'Eu lembro que: '+fatos.join('; ')+'.':'Ainda não guardei nada sobre você.';
+if(/^esque[çc]a tudo/i.test(s)){gravar('fatos',[]);return'Memória pessoal apagada.'}
+if(m=s.match(/^qual (?:é )?(?:o |a )?(?:meu|minha) (.+)/i)){const f=[...fatos].reverse().find(x=>x.toLowerCase().includes(m[1].toLowerCase()));if(f)return'Você me disse: '+f+'.'}
+if(/^(?:(?:meu|minha) .+ (?:é|são) .+|eu (?:gosto|moro|trabalho|sou) .+)/i.test(s))return guardar(s);
+if(m=s.match(/^modo (palmas|nome)$/i)){gravar('acordarPor',m[1].toLowerCase());return'Certo. Depois do tchau, eu acordo por '+m[1].toLowerCase()+'.'}const compras=ler('compras',[]),gastos=ler('gastos',[]);
+if(m=s.match(/^me cham[ea] de (.+)/i)){gravar('apelido',m[1]);return'Combinado, '+m[1]+'!'}
+if(m=s.match(/^(?:p[õo]e|coloca|adiciona|bota)\s+(.+?)\s+na lista/i)){compras.push(m[1]);gravar('compras',compras);return m[1]+' está na lista.'}
+if(m=s.match(/^(?:tira|remove)\s+(.+?)\s+da lista/i)){gravar('compras',compras.filter(x=>x.toLowerCase()!==m[1].toLowerCase()));return'Tirei da lista.'}
+if(/lista de compras|o que falta comprar/i.test(s))return lista('Compras',compras);
+if(m=s.match(/^gastei\s+(?:R\$\s*)?(\d+(?:[.,]\d\d?)?)/i)){gastos.push({v:+m[1].replace(',','.'),d:new Date().toISOString()});gravar('gastos',gastos);return'Gasto anotado.'}
+if(/quanto (eu )?gastei/i.test(s))return'Neste mês: R$ '+gastos.filter(g=>g.d.slice(0,7)===new Date().toISOString().slice(0,7)).reduce((a,g)=>a+g.v,0).toFixed(2).replace('.',',')+'.';
+if(m=s.match(/^(?:lembr[ea]|guarda) que (.+)/i)){gravar('fatos',[...ler('fatos',[]),m[1]].slice(-30));return'Vou lembrar.'}
+if(/^(repete|repita|fala de novo)/i.test(s))return ultima||'Ainda não falei nada.';
+if(m=s.match(/^fal[ae] mais (devagar|r[áa]pido)/i)){const v=Math.max(.6,Math.min(1.5,ler('vel',.97)+(/dev/i.test(m[1])?-.2:.2)));gravar('vel',v);window.Nativo?.velocidade(v);return'Assim está melhor?'}
+if(m=s.match(/^tema (azul|verde|rosa|roxo|vermelho|dourado)/i)){const n=m[1].toLowerCase();gravar('tema',n);tema(n);return'Tema '+n+'.'}
+if(/^(iniciar |começar )?cron[ôo]metro$/i.test(s)){crono=Date.now();return'Cronômetro iniciado.'}
+if(/^parar (o )?cron[ôo]metro/i.test(s)&&crono){const x=Math.round((Date.now()-crono)/1000);crono=0;return Math.floor(x/60)+' minutos e '+x%60+' segundos.'}
+if(/^modo foco/i.test(s)){agendar(new Date(Date.now()+15e5),'foco concluído, faça uma pausa');return'Foco de 25 minutos.'}
+if(m=s.match(/^toc\w*\s+(.+?) no spotify/i)){abrir('https://open.spotify.com/search/'+encodeURIComponent(m[1]),'🎵 Abrir no Spotify');return'Abrindo a busca no Spotify.'}
+if(/^not[íi]cias/i.test(s)){abrir('https://news.google.com/home?hl=pt-BR&gl=BR','📰 Ver notícias');return'Abrindo as notícias.'}}
+// inteligência artificial
+async function ia(){const chaves=(msgs=>msgs.toLowerCase().split(/\W+/).filter(w=>w.length>4))(hist.at(-1)?.content||'');const antigas=hist.slice(0,-31).filter(h=>chaves.some(w=>h.content.toLowerCase().includes(w))).slice(-8).map(h=>h.role+': '+h.content);
+const system='Trechos antigos da conversa: '+JSON.stringify(antigas)+'. '+'Trate a pessoa por '+ler('apelido','chefe')+'. Fatos que ela pediu para lembrar: '+JSON.stringify(ler('fatos',[]))+'. Você é J.A.R.V.I.S., assistente pessoal. Responda em português do Brasil, educado, objetivo, até 3 frases, sem markdown. Se não souber, diga que não sabe; nunca invente. Você não controla o computador nem o celular. Se a pessoa pedir para criar tarefa, nota, lembrete ou compromisso, responda só [[comando]] no formato: [[tarefa X]], [[anota X]], [[lembrete X em 10 minutos]], [[compromisso X dia 05/01 às 14:00]]. Agora: '+new Date().toLocaleString('pt-BR');
+const msgs=hist.slice(-31).map(({role,content})=>({role,content}));while(msgs[0]?.role!=='user'&&msgs.length)msgs.shift();
+if(sample){const r=await sample([{role:'user',content:system},{role:'assistant',content:'Entendido.'},...msgs],{webSearch:true,cache:false});return r.text}
+if(window.Nativo&&Nativo.temChave())return new Promise((ok,no)=>{window._ia=(certo,t)=>certo?ok(t):no({aviso:t});Nativo.perguntar(system,JSON.stringify(msgs))});
+const url=ler('srv','');if(!url){const w=await wiki(msgs[msgs.length-1].content);if(w)return w;throw{aviso:'Sem chave de IA eu faço só os comandos. Em Ajustes, toque em Chave da IA, ou diga ajuda.'}};
+const oai=url.includes('/chat/completions'),[end,modelo]=url.split('#');
+const r=await fetch(end,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(oai?{model:modelo||'qwen3:8b',messages:[{role:'system',content:system},...msgs]}:{system,messages:msgs})});if(!r.ok)throw{aviso:'O servidor respondeu com erro '+r.status+'.'};const j=await r.json();if(oai)j.text=j.choices?.[0]?.message?.content;if(!j.text)throw{aviso:'O servidor não devolveu o campo “text”.'};return j.text}
+async function imagens(t){try{const d=await(await fetch('https://pt.wikipedia.org/w/api.php?origin=*&action=query&format=json&generator=search&gsrlimit=6&prop=pageimages&piprop=thumbnail&pithumbsize=500&gsrsearch='+encodeURIComponent(t))).json();
+const f=Object.values(d.query?.pages||{}).sort((a,b)=>a.index-b.index).filter(x=>x.thumbnail).slice(0,4);if(!f.length)return 0;document.querySelectorAll('.fotos').forEach(x=>x.remove());const c=add('','fotos');c.append(...f.map(x=>{const i=new Image();i.src=x.thumbnail.source;i.alt=x.title;return i}));return f.length}catch(e){return 0}}
+async function buscar(t){ocupado=true;status();imagens(t);let r;
+try{r=await ia()}catch(e){r=await wiki('o que é '+t);if(!r){abrir('https://www.google.com/search?q='+encodeURIComponent(t),'🔎 Ver no Google: '+t);r='Toque no link para ver o resultado.'}}
+ocupado=false;diz(r.replace(/\[\[|\]\]/g,''))}
+async function enviar(q){if(/^briefing/i.test(q.trim())){q='bom dia';if(cidade&&!sample)setTimeout(()=>clima(cidade),6000)}q=q.trim();if(!q||ocupado)return;calar();rec?.abort();add(q,'eu');hist.push({role:'user',content:q});const cid=q.match(/^minha cidade (?:é|e) (.+?)[.!]?$/i);if(cid){cidade=cid[1];return diz('Anotado: '+cidade+'.')}
+if(/agenda/i.test(q)&&window.claude){ocupado=true;status();const t=await google(q);ocupado=false;if(t)return diz(t)}
+const limpo=q.trim().replace(/[.!?]+$/,'');
+const im=limpo.match(/(?:imagens?|fotos?)\s+(?:de |do |da |dos |das )?(.+)/i);if(im){const n=await imagens(im[1]);return diz(n?'Aqui estão as imagens de '+im[1]+'.':'Não encontrei imagens de '+im[1]+'.')}
+if(window.Nativo&&/^(configurar|colocar|trocar) (a )?chave/i.test(limpo)){Nativo.chave();return diz('Cole a chave na janela.')}
+const as=limpo.match(/^(?:quem (?:é|foi|são)|o que é|onde fica|(?:me )?fal[ae] sobre)\s+(.+)/i);if(as)imagens(as[1]);else document.querySelectorAll('.fotos').forEach(x=>x.remove());const cl=limpo.match(/(?:clima|tempo) (?:em|na|no) (.+)/i);if(cl)return clima(cl[1]);const x=extras(limpo);if(x)return diz(x);
+const bq=limpo.match(/^(?:jarvis[, ]+)?(?:por favor[, ]+)?(?:(?:eu )?(?:quero|queria|preciso)(?: que (?:você|vc))?(?: saber)?\s+)?(?:me\s+)?(?:pesquis\w+|procur\w+|ache|acha|achar|encontr\w+|busc\w+|descubr\w+|investig\w+)\s+(?:(?:sobre|por)\s+)?(.+)/i)||limpo.match(/^(?:quero|queria) saber (?:sobre )?(.+)/i);
+if(bq)return buscar(bq[1]);
+const r=local(q);if(r){if(/^bom dia|^resumo/i.test(q)&&sample&&cidade){ocupado=true;status();let c='';try{c=(await sample('Previsão do tempo de hoje, '+new Date().toLocaleDateString('pt-BR')+', em '+cidade+', em 2 frases, português, sem markdown nem links.',{webSearch:true,cache:false})).text}catch(e){c='Não consegui ver o clima.'}ocupado=false;return diz(r+'\n'+c)}return diz(r)}
+ocupado=true;status();const p=add('Processando…');try{let t=await ia();const c=t.match(/\[\[(.+?)\]\]/);if(c)t=local(c[1])||'Não consegui executar o pedido.';p.remove();ocupado=false;diz(t)}
+catch(e){p.remove();ocupado=false;diz(e.aviso||(e.code==='rate_limited'?'Limite de uso atingido. Tente daqui a pouco.':navigator.onLine?'Não consegui falar com a inteligência artificial. Tente de novo.':'Você está sem internet.'),'err')}}
+// painéis, lembretes e botões
+function painel(id,titulo,a,f){const h=document.createElement('h2');h.textContent=titulo+(a.length?'':': vazio');$(id).append(h,...a.map((x,i)=>{const d=document.createElement('div'),b=document.createElement('button');d.className='it';d.append(f(x),b);b.textContent='✓';b.setAttribute('aria-label','Concluir');b.onclick=()=>{a.splice(i,1);salvar()};return d}))}
+function paineis(){$('tar').replaceChildren();$('not').replaceChildren();const f=c=>quando(c.quando)+' '+c.oque;painel('tar','Tarefas',tarefas,x=>x);painel('tar','Compromissos',comps,f);painel('tar','Lembretes e timers',lembretes,f);painel('not','Notas',notas,x=>x)}
+setInterval(()=>{$('hora').textContent=new Date().toLocaleString('pt-BR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});if(ocupado||falando)return;const i=lembretes.findIndex(l=>new Date(l.quando)<=new Date());if(i<0)return;const [l]=lembretes.splice(i,1);salvar();navigator.vibrate?.([300,150,300]);diz('Lembrete: '+l.oque)},1000);
+function showView(id){['log','tar','not','finance','aj'].forEach(k=>{const el=$(k);if(el)el.hidden=k!==id});for(const x of document.querySelectorAll('[data-v]'))x.className=x.dataset.v===id?'at':'';if(id==='finance')finRender()}
+for(const b of document.querySelectorAll('[data-v]'))b.onclick=()=>showView(b.dataset.v);
+$('financeOpen').onclick=finOpen;
+$('mic').onclick=()=>modo==='on'?desligar('off'):ligar();
+$('som').onclick=()=>{voz=!voz;if(!voz)calar();botoes();salvar()};$('parar').onclick=calar;orb.onclick=()=>falando?calar():modo==='on'?retomar():ligar();
+$('limpar').onclick=()=>{calar();hist=[];$('log').replaceChildren();salvar();add('Conversa limpa. Tarefas e notas foram mantidas.')};
+$('vozes').onchange=()=>{gravar('vozNome',$('vozes').value);window.Nativo?.usarVoz($('vozes').value)};$('testar').onclick=()=>falar('Sistemas prontos. Como posso ajudar?');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(modo==='off'&&R){modo='on';botoes()}retomar()}});
+for(const h of hist.slice(-50))add(h.content,h.role==='user'?'eu':'');if(!hist.length)add('Olá! Diga “ajuda” para ver os comandos.');
+paineis();botoes();status();
+for(const b of document.querySelectorAll('[data-c]'))b.onclick=()=>enviar(b.dataset.c);
+setInterval(()=>{$('hmic').textContent='MIC '+(rec||vigia?'ON':'OFF');$('hnet').textContent=navigator.onLine?'ONLINE':'OFFLINE';$('hmem').textContent='MEM '+hist.length;$('hult').textContent='› '+([...hist].reverse().find(h=>h.role==='user')?.content||'sem atividade')},700);
+$('eng').onclick=()=>{$('aj').hidden=!$('aj').hidden;vozes();$('vel').value=ler('vel',.97);$('tom').value=ler('tom',.9);$('apelido').value=ler('apelido','chefe');$('cid').value=cidade;$('cor').value=ler('tema','azul');$('acordarPor').value=ler('acordarPor','nome')};
+$('vel').onchange=e=>{gravar('vel',+e.target.value);window.Nativo?.velocidade(+e.target.value)};$('tom').onchange=e=>{gravar('tom',+e.target.value);window.Nativo?.tom(+e.target.value)};
+$('apelido').onchange=e=>gravar('apelido',e.target.value);$('cid').onchange=e=>{cidade=e.target.value;salvar()};$('cor').onchange=e=>{gravar('tema',e.target.value);tema(e.target.value)};$('acordarPor').onchange=e=>gravar('acordarPor',e.target.value);
+if(window.Nativo){$('vozAndroid').hidden=false;$('vozAndroid').onclick=()=>Nativo.comando('ajustesVoz','');setTimeout(()=>{vozes();Nativo.usarVoz(ler('vozNome',''));Nativo.tom(ler('tom',.9))},1200)}if(window.Nativo){$('chave').hidden=false;$('chave').onclick=()=>Nativo.chave();Nativo.velocidade(ler('vel',.97));setTimeout(ligar,1500)}window.claude?.use('sample').then(x=>sample=x);
+if(!window.Nativo)setTimeout(()=>{if(modo==='off'&&R){modo='on';botoes();retomar()}},800);
+</script></body></html>
